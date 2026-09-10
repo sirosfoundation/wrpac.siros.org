@@ -1,0 +1,17 @@
+name: apply
+on:
+  push:
+    branches: [main]
+    paths: [clients/**]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  apply:
+    uses: sirosfoundation/wrpac-ca-workflows/.github/workflows/apply.yml@main
+    with:
+      state-repo: sirosfoundation/wrpac.siros.org-state
+      scheme-name: SIROS wallet-relying party trust anchors
+      operator: SIROS Foundation
+      territory: SE
+    secrets: inherit
