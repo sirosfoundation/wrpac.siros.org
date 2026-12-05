@@ -18,9 +18,10 @@ this file records the choices made for this instance.
 
 Published at <https://wrpac.siros.org/>: `crl.der`, `status-list.jwt`,
 `register.json`, `lote.json` (TS 119 602) and `tsl.xml` (TS 119 612).
-Each active party's files are published at
-`https://wrpac.siros.org/clients/<id>/{wrpac.pem,wrprc.jwt,verifier_info.json}`;
-revoked and superseded parties are left out.
+The state repository's `scripts/build-site.py` builds the site from the
+register on every push, in the layout of trust.siros.org. The per-party URLs
+are listed in the [README](README.md). The build fails if a party's
+`wrpac.pem` is not the certificate the register records as current.
 
 ## Keys on the HSM
 
