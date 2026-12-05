@@ -18,10 +18,9 @@ this file records the choices made for this instance.
 
 Published at <https://wrpac.siros.org/>: `crl.der`, `status-list.jwt`,
 `register.json`, `lote.json` (TS 119 602) and `tsl.xml` (TS 119 612).
-Per-party files (`clients/<id>/{wrpac.pem,wrprc.jwt,verifier_info.json}`) are
-in the state repository. They are served on the site once the state
-repository's `pages.yml` matches the wrpac-ca-workflows template, which
-publishes them.
+Each active party's files are published at
+`https://wrpac.siros.org/clients/<id>/{wrpac.pem,wrprc.jwt,verifier_info.json}`;
+revoked and superseded parties are left out.
 
 ## Keys on the HSM
 
