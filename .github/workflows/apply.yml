@@ -8,8 +8,12 @@ permissions:
   pull-requests: write
 jobs:
   apply:
-    uses: sirosfoundation/wrpac-ca-workflows/.github/workflows/apply.yml@main
+    uses: sirosfoundation/wrpac-ca-workflows/.github/workflows/apply.yml@feat/hsm-audit-drain
     with:
+      # Signer instance wrpac-siros-org on alice (YubiHSM 0036799649).
+      runner-labels: '["self-hosted","Linux","signer","wrpac-siros-org"]'
+      pkcs11-conf: /etc/signers/wrpac-siros-org/yubihsm_pkcs11.conf
+      workflows-ref: feat/hsm-audit-drain
       state-repo: sirosfoundation/wrpac.siros.org-state
       scheme-name: SIROS wallet-relying party trust anchors
       operator: SIROS Foundation

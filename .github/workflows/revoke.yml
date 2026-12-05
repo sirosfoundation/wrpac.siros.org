@@ -18,8 +18,12 @@ permissions:
   issues: write
 jobs:
   revoke:
-    uses: sirosfoundation/wrpac-ca-workflows/.github/workflows/revoke.yml@main
+    uses: sirosfoundation/wrpac-ca-workflows/.github/workflows/revoke.yml@feat/hsm-audit-drain
     with:
+      # Signer instance wrpac-siros-org on alice (YubiHSM 0036799649).
+      runner-labels: '["self-hosted","Linux","signer","wrpac-siros-org"]'
+      pkcs11-conf: /etc/signers/wrpac-siros-org/yubihsm_pkcs11.conf
+      workflows-ref: feat/hsm-audit-drain
       client: ${{ inputs.client }}
       reason: ${{ fromJSON(inputs.reason) }}
       state-repo: sirosfoundation/wrpac.siros.org-state
