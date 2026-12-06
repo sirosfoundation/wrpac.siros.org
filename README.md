@@ -14,8 +14,10 @@ are wallet-relying parties too, so this covers issuers as well as verifiers.
 > registrar have no standing outside the wrpac.siros.org ecosystem.
 
 The registrar publishes at **https://wrpac.siros.org/**: `crl.der`,
-`status-list.jwt`, `register.json`, and the trust anchors as `lote.json`
-(ETSI TS 119 602) and `tsl.xml` (ETSI TS 119 612). Each registered party has
+`status-list.jwt`, `register.json`, and at `/trust-lists/` the trust anchors
+as ETSI TS 119 602 lists: `siros-wrpac-providers` for access certificates and
+`siros-wrprc-providers` for registration certificates, signed by
+`/trust-lists/signer.pem`. Each registered party has
 a page, with its certificates at fixed URLs below it:
 
 | URL | Content |
