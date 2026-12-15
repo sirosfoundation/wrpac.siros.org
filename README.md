@@ -62,7 +62,8 @@ deletion changes nothing on purpose.
 ## Who operates this
 
 The registrar team is `@sirosfoundation/wrpac-siros-org-registrars`. It reviews registrations and approves every
-signing run. The tooling is [siros-wrpac-tool](https://github.com/sirosfoundation/siros-wrpac-tool)
+run that signs with the CA or registrar key. The tooling is [siros-wrpac-tool](https://github.com/sirosfoundation/siros-wrpac-tool)
 driven by [wrpac-ca-workflows](https://github.com/sirosfoundation/wrpac-ca-workflows);
 the keys are on a YubiHSM 2 that only a self-hosted runner can reach, and only
-a job this team has approved carries the PIN.
+a job this team has approved carries the PIN for them. The trust lists are
+signed without approval, with a PIN that reaches only the trust-list key.

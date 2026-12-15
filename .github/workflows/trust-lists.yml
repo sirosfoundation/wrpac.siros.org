@@ -1,6 +1,8 @@
 # Sign the TS 119 602 lists in trust-lists/ with the trust-list key on the HSM
-# and publish them at https://wrpac.siros.org/trust-lists/. The lists are valid
-# for 180 days; the weekly run keeps them fresh and picks up a changed anchor.
+# and publish them at https://wrpac.siros.org/trust-lists/. Runs unattended in
+# the trust-lists environment: its auth key reaches only the trust-list key.
+# The lists are valid for 180 days; the weekly run keeps them fresh and picks
+# up a changed anchor.
 name: trust-lists
 on:
   push:
@@ -20,4 +22,5 @@ jobs:
       pkcs11-conf: /etc/signers/wrpac-siros-org/yubihsm_pkcs11.conf
       workflows-ref: main
       state-repo: sirosfoundation/wrpac.siros.org-state
+      base-url: https://wrpac.siros.org
     secrets: inherit
