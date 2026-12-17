@@ -10,11 +10,11 @@ this file records the choices made for this instance.
 |---|---|---|
 | Registry (this repo) | `sirosfoundation/wrpac.siros.org` | one `clients/<id>.yaml` + `<id>.csr` per relying party; merging a PR is the registration decision |
 | State | [`sirosfoundation/wrpac.siros.org-state`](https://github.com/sirosfoundation/wrpac.siros.org-state) | written only by the CA through its deploy key; serves the site via GitHub Pages |
-| Workflows | `sirosfoundation/wrpac-ca-workflows` `@main` | `plan` (GitHub-hosted), `bootstrap`, `apply`, `revoke`, `publish`, `trust-lists` (self-hosted signer) |
+| Workflows | `sirosfoundation/wrpac-ca-workflows` `@main` | `plan` (GitHub-hosted), `apply`, `publish`, `trust-lists` (self-hosted signer); `bootstrap` and `revoke` have no caller here, so nothing signs without a merged change |
 | Tools | `siros-wrpac-tool` v0.4.3, `tsl-tool` (g119612) v0.8.7 | pinned by version and SHA-256 in wrpac-ca-workflows; trust lists signed by g119612's shared `trust-lists` workflow |
 | Signer | host `alice`, runner `alice-wrpac-siros-org` (labels `signer`, `wrpac-siros-org`) | instance user, udev rule and runner set up by `scripts/host-setup.sh`; PKCS#11 config at `/etc/signers/wrpac-siros-org/yubihsm_pkcs11.conf`, USB direct |
 | HSM | YubiHSM 2, serial 0036799649, firmware 2.4.1 | assignment recorded in `trust-lists` |
-| Approvals | Environment `ca`, required reviewers `@sirosfoundation/wrpac-siros-org-registrars`, protected branches only | every CA signing job (`bootstrap`, `apply`, `revoke`, `publish`) waits for a registrar |
+| Approvals | Ruleset on `main`: one approving review, approval of the last push, review by the code owners (`@sirosfoundation/wrpac-siros-org-registrars`). Environment `ca`: no reviewers, protected branches only | the merged pull request is the only gate; signing jobs start without a further approval |
 | Trust lists | Environment `trust-lists`, protected branches only, no reviewers | signs unattended: its auth key reaches only the trust-list key |
 
 Published at <https://wrpac.siros.org/>: `crl.der`, `status-list.jwt`,
@@ -64,17 +64,17 @@ No PIN or key is ever written to either repository.
 ## Running it
 
 - **Registration.** Pull request to `clients/`; `plan` comments what would be
-  issued; a registrar reviews and merges; `apply` runs after a registrar
-  approves the `ca` deployment and comments with the certificate links.
+  issued; a registrar reviews and merges; `apply` runs on the merge and
+  comments with the certificate links.
   A spec change reissues both certificates and revokes the old ones;
   `revoked: true` withdraws.
-- **Revocation outside a spec change.** Run `revoke` by hand with the client
-  id and an RFC 5280 reason.
+- **Revocation.** Set `revoked: true` and `revocation_reason` in the spec by
+  pull request; `apply` revokes and republishes on the merge. To add an
+  out-of-band path again, add a `revoke` caller by pull request.
 - **Revocation data.** The CRL and the status list are valid for 168 h.
-  `publish` re-signs them every second day (03:17 UTC), and each run needs a
-  registrar to approve the `ca` deployment. Missing approvals for a week lets
-  them expire; relying parties that check revocation then refuse every
-  certificate.
+  `publish` re-signs them every second day (03:17 UTC) without approval. A
+  week of failed runs lets them expire; relying parties that check revocation
+  then refuse every certificate, which is what the heartbeat monitor is for.
 - **Trust lists.** `trust-lists` signs both lists on a push to
   `trust-lists/`, and every Monday (03:41 UTC), without approval. The lists
   are valid for 180 days and their sequence numbers continue from the
